@@ -92,7 +92,6 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>setFilter(b.
 for(const id of ['search','categoryFilter','sort'])$(id).addEventListener(id==='search'?'input':'change',render);
 function newTask(text,extra={}){return {id:uid(),text,done:false,createdAt:Date.now(),notes:'',category:'',priority:'normal',due:'',...extra}}
 function revealNew(){filter='all';$('search').value='';$('categoryFilter').value='';render()}
-$('form').onsubmit=e=>{e.preventDefault();const text=$('taskInput').value.trim();if(!text)return;if(commit([...tasks,newTask(text)],'Задача добавлена')){revealNew();$('taskInput').value='';$('taskInput').focus()}};
 function openTask(task=null){
   const feedback=$('taskDialog').querySelector('.dialog-feedback');feedback.hidden=true;editing=task?.id??null;$('dialogTitle').textContent=task?'Редактировать задачу':'Новая задача';$('detailText').value=task?.text??'';$('detailNotes').value=task?.notes??'';$('detailCategory').value=task?.category??'';$('detailPriority').value=task?.priority??'normal';$('detailDate').value=task?.due??'';$('taskDialog').showModal();$('detailText').focus()
 }

@@ -1,5 +1,5 @@
 const PREFIX = 'todo-job:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'v2.0.1';
+const CACHE = PREFIX + 'v2.0.2';
 const ASSETS = ['./','./index.html','./style.css','./app.js','./manifest.json','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()});

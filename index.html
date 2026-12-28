@@ -26,7 +26,7 @@
       <button id="installBtn" class="utility" hidden><span class="utility-icon download-icon" aria-hidden="true">↓</span><span>Установить приложение</span></button>
       <button id="settingsBtn" class="utility"><span class="utility-icon settings-icon" aria-hidden="true">⚙</span><span>Настройки</span></button>
       <div class="local-status"><i></i> Данные на устройстве</div>
-      <small class="version">TODO.JOB • v2.0.1</small>
+      <small class="version">TODO.JOB • v2.0.2</small>
     </div>
   </aside>
   <main>
@@ -50,7 +50,6 @@
       </section>
       <section class="task-panel">
         <div class="panel-head"><div><h2 id="listTitle">Все задачи</h2><span id="listCount" class="muted"></span></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Поиск задач" aria-label="Поиск задач"></label></div>
-        <form id="form" class="quick-add"><span class="quick-icon">+</span><input id="taskInput" type="text" maxlength="300" placeholder="Что нужно сделать?" aria-label="Текст новой задачи" required autocomplete="off"><button type="submit" class="primary">Добавить</button></form>
         <div class="filters"><div class="tabs" role="group" aria-label="Статус задач"><button class="tab selected" data-filter="all">Все</button><button class="tab" data-filter="active">В работе</button><button class="tab" data-filter="today">Сегодня</button><button class="tab" data-filter="late">Просрочено</button><button class="tab" data-filter="done">Готово</button></div><div class="selects"><select id="categoryFilter" aria-label="Категория"><option value="">Все категории</option></select><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="priority">По приоритету</option><option value="date">По сроку</option></select></div></div>
         <ul id="tasksList" class="task-list"></ul>
         <div id="empty" class="empty" hidden><div class="empty-mark">✓</div><h3 id="emptyTitle">Задач пока нет</h3><p id="emptyText">Добавьте первую задачу, чтобы начать.</p></div>
