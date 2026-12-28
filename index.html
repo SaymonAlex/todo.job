@@ -1,48 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
-  <link rel="icon" type="./image/png" sizes="128x128" href="./img/list.png">
-  <link rel="stylesheet" href="./style.css" />
-  <link rel="manifest" href="./manifest.json">
-  <title>Список Задач</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>TODO.JOB — Задачи</title>
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
 </head>
-
 <body>
-  <div class="container">
-    <div class="box">
-      <div class="update_app" id="update_app">
-        <div class="text_update">➡ Доступно Обновление ⬅</div>
-        <div class="but_update"></div>
-      </div>
-      <h2>Список задач</h2>
-      <div class="card mb-4">
-        <ul id="tasksList" class="list-group list-group-flush">
-        </ul>
-      </div>
-      <div class="card bg-light">
-        <div class="card-header">Добавить новую задачу</div>
-        <div class="card-body">
-          <form id="form">
-            <div class="form-group">
-              <input type="text" class="form-control" id="taskInput" placeholder="Текст задачи" required>
-            </div>
-            <button type="submit" class="btn_add">Добавить</button>
-          </form>
-        </div>
-      </div>
+<div class="layout">
+  <aside class="sidebar">
+    <a href="./" class="brand"><span class="brand-mark">✓</span><span>TODO<span class="accent">.JOB</span><small>Мои задачи</small></span></a>
+    <nav class="navigation" aria-label="Разделы">
+      <button class="nav-btn selected" data-filter="all"><span class="nav-icon">▤</span><span>Все задачи</span><span class="nav-count" id="nav-all">0</span></button>
+      <button class="nav-btn" data-filter="active"><span class="nav-icon">◷</span><span>В работе</span><span class="nav-count" id="nav-active">0</span></button>
+      <button class="nav-btn" data-filter="today"><span class="nav-icon">◉</span><span>На сегодня</span><span class="nav-count" id="nav-today">0</span></button>
+      <button class="nav-btn" data-filter="late"><span class="nav-icon">!</span><span>Просрочено</span><span class="nav-count" id="nav-late">0</span></button>
+      <button class="nav-btn" data-filter="done"><span class="nav-icon">✓</span><span>Выполнено</span><span class="nav-count" id="nav-done">0</span></button>
+    </nav>
+    <div class="side-bottom">
+      <button id="installBtn" class="utility" hidden><span class="utility-icon download-icon" aria-hidden="true">↓</span><span>Установить приложение</span></button>
+      <button id="settingsBtn" class="utility"><span class="utility-icon settings-icon" aria-hidden="true">⚙</span><span>Настройки</span></button>
+      <div class="local-status"><i></i> Данные на устройстве</div>
+      <small class="version">TODO.JOB • v2.0.1</small>
     </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">✓</span><b>TODO<span class="accent">.JOB</span></b></div>
+      <span id="todayDate" class="date-label"></span>
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему">☀</button>
+        <button id="fullBtn" class="icon-btn" type="button" aria-label="Полноэкранный режим" title="Полноэкранный режим">⛶</button>
+        <button id="mobileSettings" class="icon-btn" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+      </div>
+    </header>
+    <div class="content">
+      <button id="update_app" class="update" hidden>Доступно обновление — установить</button>
+      <div class="intro"><div><h1>Мои задачи</h1></div><button id="newBtn" class="primary"><span class="plus">+</span> Новая задача</button></div>
+      <section class="dashboard" aria-label="Статистика">
+        <button class="stat" data-filter="all"><span class="stat-symbol blue">▤</span><span class="stat-label">Всего задач</span><strong id="stat-all">0</strong></button>
+        <button class="stat" data-filter="active"><span class="stat-symbol amber">◷</span><span class="stat-label">В работе</span><strong id="stat-active">0</strong></button>
+        <button class="stat" data-filter="done"><span class="stat-symbol green">✓</span><span class="stat-label">Выполнено</span><strong id="stat-done">0</strong></button>
+        <div class="stat progress-card"><div id="ring" class="ring"><span id="percent">0%</span></div><div><span class="stat-label">Прогресс</span><strong id="progress-count">0 из 0</strong><small>задач выполнено</small></div></div>
+      </section>
+      <section class="task-panel">
+        <div class="panel-head"><div><h2 id="listTitle">Все задачи</h2><span id="listCount" class="muted"></span></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Поиск задач" aria-label="Поиск задач"></label></div>
+        <form id="form" class="quick-add"><span class="quick-icon">+</span><input id="taskInput" type="text" maxlength="300" placeholder="Что нужно сделать?" aria-label="Текст новой задачи" required autocomplete="off"><button type="submit" class="primary">Добавить</button></form>
+        <div class="filters"><div class="tabs" role="group" aria-label="Статус задач"><button class="tab selected" data-filter="all">Все</button><button class="tab" data-filter="active">В работе</button><button class="tab" data-filter="today">Сегодня</button><button class="tab" data-filter="late">Просрочено</button><button class="tab" data-filter="done">Готово</button></div><div class="selects"><select id="categoryFilter" aria-label="Категория"><option value="">Все категории</option></select><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="priority">По приоритету</option><option value="date">По сроку</option></select></div></div>
+        <ul id="tasksList" class="task-list"></ul>
+        <div id="empty" class="empty" hidden><div class="empty-mark">✓</div><h3 id="emptyTitle">Задач пока нет</h3><p id="emptyText">Добавьте первую задачу, чтобы начать.</p></div>
+        <footer class="panel-footer"><span id="footerCount">0 задач</span><button id="clearDone" class="text-button" disabled>Удалить выполненные</button></footer>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="taskDialog">
+  <form id="detailForm" class="dialog-content">
+    <div class="dialog-head"><h2 id="dialogTitle">Новая задача</h2><button type="button" class="icon-btn close-dialog" aria-label="Закрыть">×</button></div>
+    <label>Название<input id="detailText" required maxlength="300" placeholder="Что нужно сделать?"></label>
+    <label>Описание<textarea id="detailNotes" maxlength="2000" rows="3" placeholder="Дополнительная информация"></textarea></label>
+    <div class="field-grid"><label>Категория<input id="detailCategory" list="categoryOptions" maxlength="60" placeholder="Например, Работа"><datalist id="categoryOptions"></datalist></label><label>Приоритет<select id="detailPriority"><option value="normal">Обычный</option><option value="high">Высокий</option><option value="low">Низкий</option></select></label></div>
+    <label>Срок выполнения<input id="detailDate" type="date"></label>
+    <p class="dialog-feedback" role="status" hidden></p><div class="dialog-actions"><button type="button" class="secondary close-dialog">Отмена</button><button class="primary" type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+<dialog id="settingsDialog">
+  <div class="dialog-content">
+    <div class="dialog-head"><h2>Настройки</h2><button type="button" class="icon-btn close-dialog" aria-label="Закрыть">×</button></div>
+    <div class="setting-row"><div><b>Голосовое сопровождение</b><small>Озвучивать действия</small></div><input type="checkbox" id="voiceToggle" aria-label="Голосовое сопровождение"></div>
+    <div class="setting-row"><div><b>Резервная копия</b><small>Сохранить все задачи в JSON</small></div><button id="exportBtn" class="secondary">Экспорт</button></div>
+    <div class="setting-row"><div><b>Восстановление</b><small>Добавить задачи из файла, не удаляя текущие</small></div><button id="importBtn" class="secondary">Импорт</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+    <p class="dialog-feedback" role="status" hidden></p><p class="settings-note">Задачи хранятся в браузере этого устройства. Для переноса на другой ПК или телефон используйте резервную копию.</p>
   </div>
-  <script src="./app.js" defer></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-  </script>
+</dialog>
+<div id="toast" role="status" class="toast" hidden><span id="toastText"></span><button id="undoBtn" class="text-button" hidden>Отменить</button></div>
 </body>
-
 </html>

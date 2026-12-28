@@ -1,18 +1,18 @@
 {
   "id": "/smart-todo",
-  "name": "Список задач",
-  "short_name": "Задачи",
-  "description": "Веб-интерфейс для задач",
+  "name": "TODO.JOB — Мои задачи",
+  "short_name": "TODO.JOB",
+  "description": "Персональный планировщик задач",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#2f363e",
-  "theme_color": "#113156",
+  "orientation": "any",
+  "background_color": "#0b121b",
+  "theme_color": "#101923",
   "lang": "ru",
   "categories": [
-    "smart-todo",
-    "iot"
+    "productivity",
+    "utilities"
   ],
   "icons": [
     {
